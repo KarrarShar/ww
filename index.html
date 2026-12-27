@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حاسبة طن التبريد | ورشة التكييف والصيانة</title>
+  <title>ورشة الفني مرتضى | حاسبة طن التبريد والصيانة</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -16,6 +16,7 @@
       --text: #334155;
       --muted: #64748b;
       --whatsapp: #16a34a;
+      --phone: #0f172a;
       --radius: 16px;
     }
 
@@ -30,13 +31,14 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: 40px;
     }
 
     /* الهيدر */
     header {
       background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
       color: #fff;
-      padding: 20px 16px 64px;
+      padding: 20px 16px 70px;
       text-align: center;
     }
 
@@ -46,14 +48,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
     }
 
     .nav-btn {
@@ -68,7 +77,11 @@
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-btn.call {
+      background: var(--whatsapp);
     }
 
     .hero h1 {
@@ -78,7 +91,7 @@
     }
 
     .hero p {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
       color: #e0f2fe;
       font-size: 1rem;
@@ -87,7 +100,7 @@
     /* الحاوية الرئيسية */
     .container {
       max-width: 960px;
-      margin: -40px auto 48px;
+      margin: -42px auto 48px;
       padding: 0 16px;
     }
 
@@ -154,7 +167,7 @@
       color: #fff;
       border: none;
       border-radius: 12px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
@@ -169,7 +182,7 @@
     .result-box {
       display: none;
       margin-top: 24px;
-      padding: 22px;
+      padding: 24px;
       background: var(--ice);
       border: 1.5px solid #7dd3fc;
       border-radius: 14px;
@@ -189,34 +202,60 @@
     }
 
     .result-main {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       color: var(--navy);
       margin: 6px 0;
     }
 
     .result-details {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: #0c4a6e;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .wa-btn {
+    .result-note {
+      background: rgba(255, 255, 255, 0.78);
+      border-right: 4px solid var(--primary);
+      color: #0f172a;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 0 auto 18px;
+      max-width: 600px;
+      text-align: right;
+    }
+
+    .action-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wa-btn, .call-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--whatsapp);
       color: #fff;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 12px;
       font-weight: 700;
       transition: 0.2s;
     }
 
-    .wa-btn:hover {
-      filter: brightness(0.95);
+    .wa-btn {
+      background: var(--whatsapp);
+    }
+
+    .call-btn {
+      background: var(--phone);
+    }
+
+    .wa-btn:hover, .call-btn:hover {
+      filter: brightness(0.92);
     }
 
     /* قسم الخدمات */
@@ -238,18 +277,24 @@
       background: var(--card);
       border: 1px solid #e2e8f0;
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       text-align: center;
+      transition: 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: #7dd3fc;
+      transform: translateY(-2px);
     }
 
     .service-icon {
-      font-size: 2rem;
+      font-size: 2.1rem;
       margin-bottom: 10px;
     }
 
     .service-card h3 {
       color: var(--navy);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
     }
 
@@ -258,14 +303,79 @@
       color: var(--muted);
     }
 
+    /* قسم التواصل */
+    .contact-card {
+      margin-top: 40px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .address-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e0f2fe;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .phone-display {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      direction: ltr;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    /* زر واتساب عائم */
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--whatsapp);
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+      z-index: 100;
+      transition: 0.2s;
+    }
+
+    .float-wa:hover {
+      transform: scale(1.08);
+    }
+
     /* الفوتر */
     footer {
       text-align: center;
-      padding: 28px 16px;
+      padding: 28px 16px 0;
       color: var(--muted);
       font-size: 0.9rem;
-      border-top: 1px solid #e2e8f0;
-      background: #fff;
     }
   </style>
 </head>
@@ -273,8 +383,11 @@
 
   <header>
     <div class="nav">
-      <div class="brand">❄️ <span id="shopNameHeader">اسم الورشة للتكييف</span></div>
-      <a href="#services" class="nav-btn">خدماتنا</a>
+      <div class="brand">❄️ <span id="shopNameHeader">ورشة الفني مرتضى</span></div>
+      <div class="nav-links">
+        <a href="#services" class="nav-btn">خدماتنا</a>
+        <a href="#contact" class="nav-btn call">اتصل بنا</a>
+      </div>
     </div>
     <div class="hero">
       <h1>احسب كم طن تبريد تحتاج غرفتك بدقة</h1>
@@ -330,13 +443,21 @@
         <div class="result-label">التوصية المناسبة لغرفتك</div>
         <div class="result-main" id="resultTons">-</div>
         <div class="result-details" id="resultDetails">-</div>
-        <a id="waLink" href="#" target="_blank" class="wa-btn">
-          💬 اطلب هذا الحجم أو احجز تنصيب عبر واتساب
-        </a>
+        <div class="result-note">
+          💡 <strong>ملاحظة مهمة:</strong> هذه النتيجة تقديرية بناءً على الأبعاد القياسية؛ قد يوصي الفني بزيادة <strong>نصف طن</strong> في حال وجود أبواب مفتوحة باستمرار، شبابيك كبيرة، أو عدد كبير من الأشخاص والأجهزة الكهربائية.
+        </div>
+        <div class="action-btns">
+          <a id="waLink" href="#" target="_blank" class="wa-btn">
+            💬 اطلب هذا الحجم عبر واتساب
+          </a>
+          <a href="tel:+9647715936790" class="call-btn">
+            📞 اتصال مباشر
+          </a>
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title" id="services">خدماتنا</h2>
+    <h2 class="section-title" id="services">خدمات ورشة الفني مرتضى</h2>
     <section class="services">
       <div class="service-card">
         <div class="service-icon">🛒</div>
@@ -354,20 +475,35 @@
         <p>تنصيب احترافي وتأسيس أنابيب النحاس بمواد عزل ممتازة لضمان أفضل أداء للتبريد.</p>
       </div>
     </section>
+
+    <section class="contact-card" id="contact">
+      <h2>تحتاج استشارة أو صيانة سريعة؟</h2>
+      <p>تواصل مباشرة مع ورشة الفني مرتضى للحجز أو الاستفسار عن أسعار الأجهزة والتنصيب.</p>
+      <div class="address-box">📍 <span id="shopAddress">العمارة، ميسان</span></div>
+      <div class="phone-display">+964 771 593 6790</div>
+      <div class="action-btns">
+        <a href="https://wa.me/9647715936790" target="_blank" class="wa-btn">💬 محادثة واتساب</a>
+        <a href="tel:+9647715936790" class="call-btn">📞 اتصال هاتفي</a>
+      </div>
+    </section>
   </main>
 
   <footer>
-    جميع الحقوق محفوظة &copy; <span id="year"></span> — <span id="shopNameFooter">اسم الورشة للتكييف</span>
+    جميع الحقوق محفوظة © <span id="year"></span> — <span id="shopNameFooter">كرار سهر</span>
   </footer>
 
+  <a href="https://wa.me/9647715936790" target="_blank" class="float-wa" title="تواصل عبر واتساب">💬</a>
+
   <script>
-    // ====== عدّل هذه الإعدادات فقط عند جاهزيتها ======
-    const SHOP_NAME = "اسم الورشة للتكييف";
-    const WHATSAPP_NUMBER = "9647700000000"; // ضع الرقم بدون + أو مسافات
-    // ==================================================
+    // ====== إعدادات الورشة ======
+    const SHOP_NAME = "ورشة الفني مرتضى";
+    const SHOP_ADDRESS = "العنوان  - العمارة - منطقة الدوانم - مقابل طاقة ابورمانة"; // يمكنك تعديل العنوان بالتفصيل هنا
+    const WHATSAPP_NUMBER = "9647715936790";
+    // ============================
 
     document.getElementById("shopNameHeader").textContent = SHOP_NAME;
     document.getElementById("shopNameFooter").textContent = SHOP_NAME;
+    document.getElementById("shopAddress").textContent = SHOP_ADDRESS;
     document.getElementById("year").textContent = new Date().getFullYear();
 
     document.getElementById("acForm").addEventListener("submit", function (e) {
@@ -383,8 +519,7 @@
       const area = length * width;
       const volume = area * height;
 
-      // معامل BTU لكل متر مكعب (مناسب لأجواء العراق الحارة)
-      let baseFactor = 260; 
+      let baseFactor = 260;
       let roomLabel = "غرفة نوم";
       if (roomType === "living") { baseFactor = 290; roomLabel = "صالة / استقبال"; }
       if (roomType === "office") { baseFactor = 300; roomLabel = "مكتب / محل"; }
@@ -393,7 +528,6 @@
       const totalBtu = Math.round(volume * baseFactor * floorFactor * sunFactor);
       const exactTons = totalBtu / 12000;
 
-      // تقريب النتيجة إلى الأحجام المتوفرة في السوق
       const marketSizes = [1, 1.5, 2, 2.5, 3, 4, 5];
       let recommended = marketSizes.find(size => size >= exactTons);
       if (!recommended) recommended = Math.ceil(exactTons);
