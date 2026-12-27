@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة طن التبريد | ورشة التكييف والصيانة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;      /* أزرق ثلجي احترافي */
+      --primary-dark: #0369a1;
+      --navy: #0f172a;         /* كحلي داكن للعناوين */
+      --ice: #e0f2fe;          /* خلفية ثلجية خفيفة */
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #334155;
+      --muted: #64748b;
+      --whatsapp: #16a34a;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #fff;
+      padding: 20px 16px 64px;
+      text-align: center;
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #e0f2fe;
+      font-size: 1rem;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 960px;
+      margin: -40px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* بطاقة الحاسبة */
+    .calc-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .calc-title {
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select {
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--navy);
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    .calc-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .calc-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* صندوق النتيجة */
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      background: var(--ice);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 14px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-label {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .result-main {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 6px 0;
+    }
+
+    .result-details {
+      font-size: 0.95rem;
+      color: #0c4a6e;
+      margin-bottom: 16px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .wa-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    /* قسم الخدمات */
+    .section-title {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 48px 0 22px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">❄️ <span id="shopNameHeader">اسم الورشة للتكييف</span></div>
+      <a href="#services" class="nav-btn">خدماتنا</a>
+    </div>
+    <div class="hero">
+      <h1>احسب كم طن تبريد تحتاج غرفتك بدقة</h1>
+      <p>حاسبة مصممة خصيصاً لأجواء الصيف الحارة؛ أدخل مقاسات غرفتك وتفاصيلها لنقترح لك الحجم الأنسب فوراً.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calc-card">
+      <div class="calc-title">🧮 حاسبة طن التبريد (BTU / طن)</div>
+      <form id="acForm">
+        <div class="grid">
+          <div class="field">
+            <label for="length">طول الغرفة (متر)</label>
+            <input type="number" id="length" step="0.1" min="1" placeholder="مثلاً: 5" required>
+          </div>
+          <div class="field">
+            <label for="width">عرض الغرفة (متر)</label>
+            <input type="number" id="width" step="0.1" min="1" placeholder="مثلاً: 4" required>
+          </div>
+          <div class="field">
+            <label for="height">ارتفاع السقف (متر)</label>
+            <input type="number" id="height" step="0.1" min="2" value="3" required>
+          </div>
+          <div class="field">
+            <label for="roomType">نوع المكان</label>
+            <select id="roomType">
+              <option value="bedroom">غرفة نوم</option>
+              <option value="living">صالة / استقبال</option>
+              <option value="office">مكتب / محل</option>
+              <option value="kitchen">مطبخ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="floor">موقع الطابق / السقف</label>
+            <select id="floor">
+              <option value="1">طابق أرضي أو وسط (معزول)</option>
+              <option value="1.2">طابق أخير (مباشر تحت الشمس)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sun">التعرض للشمس</label>
+            <select id="sun">
+              <option value="1">مظللة / متوسطة</option>
+              <option value="1.15">مشمسة مباشرة (واجهة غربية/جنوبية)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="calc-btn">احسب الحجم المناسب الآن</button>
+      </form>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-label">التوصية المناسبة لغرفتك</div>
+        <div class="result-main" id="resultTons">-</div>
+        <div class="result-details" id="resultDetails">-</div>
+        <a id="waLink" href="#" target="_blank" class="wa-btn">
+          💬 اطلب هذا الحجم أو احجز تنصيب عبر واتساب
+        </a>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="services">خدماتنا</h2>
+    <section class="services">
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>بيع أجهزة التكييف</h3>
+        <p>تجهيز سبالت ومكيفات أصلية بمختلف الأحجام مع ضمان ونصيحة صادقة تناسب مساحتك.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>صيانة وتعبئة غاز</h3>
+        <p>فحص الأعطال، غسل الوحدات الداخلية والخارجية، وتعبئة الغاز الأصلي بأجهزة قياس دقيقة.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>تنصيب وتأسيس</h3>
+        <p>تنصيب احترافي وتأسيس أنابيب النحاس بمواد عزل ممتازة لضمان أفضل أداء للتبريد.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; <span id="year"></span> — <span id="shopNameFooter">اسم الورشة للتكييف</span>
+  </footer>
+
+  <script>
+    // ====== عدّل هذه الإعدادات فقط عند جاهزيتها ======
+    const SHOP_NAME = "اسم الورشة للتكييف";
+    const WHATSAPP_NUMBER = "9647700000000"; // ضع الرقم بدون + أو مسافات
+    // ==================================================
+
+    document.getElementById("shopNameHeader").textContent = SHOP_NAME;
+    document.getElementById("shopNameFooter").textContent = SHOP_NAME;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("acForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const length = parseFloat(document.getElementById("length").value);
+      const width = parseFloat(document.getElementById("width").value);
+      const height = parseFloat(document.getElementById("height").value);
+      const roomType = document.getElementById("roomType").value;
+      const floorFactor = parseFloat(document.getElementById("floor").value);
+      const sunFactor = parseFloat(document.getElementById("sun").value);
+
+      const area = length * width;
+      const volume = area * height;
+
+      // معامل BTU لكل متر مكعب (مناسب لأجواء العراق الحارة)
+      let baseFactor = 260; 
+      let roomLabel = "غرفة نوم";
+      if (roomType === "living") { baseFactor = 290; roomLabel = "صالة / استقبال"; }
+      if (roomType === "office") { baseFactor = 300; roomLabel = "مكتب / محل"; }
+      if (roomType === "kitchen") { baseFactor = 340; roomLabel = "مطبخ"; }
+
+      const totalBtu = Math.round(volume * baseFactor * floorFactor * sunFactor);
+      const exactTons = totalBtu / 12000;
+
+      // تقريب النتيجة إلى الأحجام المتوفرة في السوق
+      const marketSizes = [1, 1.5, 2, 2.5, 3, 4, 5];
+      let recommended = marketSizes.find(size => size >= exactTons);
+      if (!recommended) recommended = Math.ceil(exactTons);
+
+      document.getElementById("resultTons").textContent = `سبلت ${recommended} طن`;
+      document.getElementById("resultDetails").innerHTML =
+        `المساحة: <strong>${area.toFixed(1)} م²</strong> | الحساب التقديري: <strong>${totalBtu.toLocaleString()} BTU</strong> (${exactTons.toFixed(2)} طن تقريباً).`;
+
+      const message = encodeURIComponent(
+        `السلام عليكم، استخدمت حاسبة التبريد في موقع ${SHOP_NAME}:\n` +
+        `- النوع: ${roomLabel}\n` +
+        `- الأبعاد: ${length} × ${width} م (ارتفاع ${height} م)\n` +
+        `- التوصية: سبلت ${recommended} طن\n` +
+        `أرغب بالاستفسار عن الأسعار أو حجز موعد.`
+      );
+      document.getElementById("waLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      document.getElementById("resultBox").style.display = "block";
+    });
+  </script>
+</body>
+</html>
