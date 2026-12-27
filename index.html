@@ -63,6 +63,7 @@
     .nav-links {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
@@ -104,13 +105,18 @@
       padding: 0 16px;
     }
 
-    /* بطاقة الحاسبة */
-    .calc-card {
+    /* بطاقة الحاسبة وبطاقة الحجز */
+    .calc-card, .booking-card {
       background: var(--card);
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
+    }
+
+    .booking-card {
+      margin-top: 32px;
+      border-top: 4px solid var(--whatsapp);
     }
 
     .calc-title {
@@ -135,6 +141,10 @@
       gap: 6px;
     }
 
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
     .field label {
       font-size: 0.92rem;
       font-weight: 700;
@@ -142,7 +152,8 @@
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       padding: 12px 14px;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
@@ -153,17 +164,17 @@
     }
 
     .field input:focus,
-    .field select:focus {
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
-    .calc-btn {
+    .calc-btn, .book-submit-btn {
       width: 100%;
       margin-top: 22px;
       padding: 14px;
-      background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 12px;
@@ -173,8 +184,21 @@
       transition: 0.2s;
     }
 
+    .calc-btn {
+      background: var(--primary);
+    }
+
     .calc-btn:hover {
       background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .book-submit-btn {
+      background: var(--whatsapp);
+    }
+
+    .book-submit-btn:hover {
+      filter: brightness(0.93);
       transform: translateY(-1px);
     }
 
@@ -330,9 +354,9 @@
       gap: 6px;
       background: rgba(255, 255, 255, 0.1);
       color: #e0f2fe;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       margin-bottom: 14px;
     }
 
@@ -386,6 +410,7 @@
       <div class="brand">❄️ <span id="shopNameHeader">ورشة الفني مرتضى</span></div>
       <div class="nav-links">
         <a href="#services" class="nav-btn">خدماتنا</a>
+        <a href="#booking" class="nav-btn">حجز موعد</a>
         <a href="#contact" class="nav-btn call">اتصل بنا</a>
       </div>
     </div>
@@ -448,7 +473,7 @@
         </div>
         <div class="action-btns">
           <a id="waLink" href="#" target="_blank" class="wa-btn">
-            💬 اطلب هذا الحجم عبر واتساب
+            💬 استشر الفني عبر واتساب
           </a>
           <a href="tel:+9647715936790" class="call-btn">
             📞 اتصال مباشر
@@ -460,11 +485,6 @@
     <h2 class="section-title" id="services">خدمات ورشة الفني مرتضى</h2>
     <section class="services">
       <div class="service-card">
-        <div class="service-icon">🛒</div>
-        <h3>بيع أجهزة التكييف</h3>
-        <p>تجهيز سبالت ومكيفات أصلية بمختلف الأحجام مع ضمان ونصيحة صادقة تناسب مساحتك.</p>
-      </div>
-      <div class="service-card">
         <div class="service-icon">🔧</div>
         <h3>صيانة وتعبئة غاز</h3>
         <p>فحص الأعطال، غسل الوحدات الداخلية والخارجية، وتعبئة الغاز الأصلي بأجهزة قياس دقيقة.</p>
@@ -474,12 +494,56 @@
         <h3>تنصيب وتأسيس</h3>
         <p>تنصيب احترافي وتأسيس أنابيب النحاس بمواد عزل ممتازة لضمان أفضل أداء للتبريد.</p>
       </div>
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <h3>استشارة اختيار السبلت</h3>
+        <p>نساعدك في تحديد الحجم والنوع الأنسب لمساحتك وطبيعة الاستخدام قبل التركيب.</p>
+      </div>
+    </section>
+
+    <!-- قسم حجز موعد الصيانة -->
+    <section class="booking-card" id="booking">
+      <div class="calc-title">📅 احجز موعد صيانة أو استشارة</div>
+      <form id="bookingForm">
+        <div class="grid">
+          <div class="field">
+            <label for="custName">الاسم الكريم</label>
+            <input type="text" id="custName" placeholder="مثلاً: علي محمد" required>
+          </div>
+          <div class="field">
+            <label for="serviceType">نوع الخدمة المطلوبة</label>
+            <select id="serviceType">
+              <option value="تنصيب وتأسيس">تنصيب وتأسيس</option>
+              <option value="غسل وصيانة دورية">غسل وصيانة دورية</option>
+              <option value="تعبئة غاز">تعبئة غاز</option>
+              <option value="فحص عطل">فحص عطل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prefTime">الوقت المناسب</label>
+            <select id="prefTime">
+              <option value="صباحاً">صباحاً</option>
+              <option value="مساءً">مساءً</option>
+              <option value="في أقرب وقت متاح">في أقرب وقت متاح</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="custArea">المنطقة / الحي (اختياري)</label>
+            <input type="text" id="custArea" placeholder="مثلاً: الدوانم">
+          </div>
+          <div class="field full">
+            <label for="custNote">ملاحظة أو وصف العطل (اختياري)</label>
+            <textarea id="custNote" rows="2" placeholder="مثلاً: سبلت 2 طن لا يبرد جيداً..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="book-submit-btn">💬 إرسال طلب الحجز عبر واتساب</button>
+      </form>
     </section>
 
     <section class="contact-card" id="contact">
       <h2>تحتاج استشارة أو صيانة سريعة؟</h2>
-      <p>تواصل مباشرة مع ورشة الفني مرتضى للحجز أو الاستفسار عن أسعار الأجهزة والتنصيب.</p>
-      <div class="address-box">📍 <span id="shopAddress">العمارة، ميسان</span></div>
+      <p>تواصل مباشرة مع ورشة الفني مرتضى للحجز أو الاستفسار عن الصيانة والتنصيب.</p>
+      <div class="address-box">📍 <span id="shopAddress">العمارة - منطقة الدوانم - مقابل طاقة ابورمانة</span></div>
       <div class="phone-display">+964 771 593 6790</div>
       <div class="action-btns">
         <a href="https://wa.me/9647715936790" target="_blank" class="wa-btn">💬 محادثة واتساب</a>
@@ -489,7 +553,7 @@
   </main>
 
   <footer>
-    جميع الحقوق محفوظة © <span id="year"></span> — <span id="shopNameFooter">كرار سهر</span>
+    جميع الحقوق محفوظة © <span id="year"></span> — <span id="rightsOwner">كرار سهر</span>
   </footer>
 
   <a href="https://wa.me/9647715936790" target="_blank" class="float-wa" title="تواصل عبر واتساب">💬</a>
@@ -497,15 +561,17 @@
   <script>
     // ====== إعدادات الورشة ======
     const SHOP_NAME = "ورشة الفني مرتضى";
-    const SHOP_ADDRESS = "العنوان  - العمارة - منطقة الدوانم - مقابل طاقة ابورمانة"; // يمكنك تعديل العنوان بالتفصيل هنا
+    const SHOP_ADDRESS = "العمارة - منطقة الدوانم - مقابل طاقة ابورمانة";
+    const RIGHTS_OWNER = "كرار سهر";
     const WHATSAPP_NUMBER = "9647715936790";
     // ============================
 
     document.getElementById("shopNameHeader").textContent = SHOP_NAME;
-    document.getElementById("shopNameFooter").textContent = SHOP_NAME;
     document.getElementById("shopAddress").textContent = SHOP_ADDRESS;
+    document.getElementById("rightsOwner").textContent = RIGHTS_OWNER;
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // حاسبة طن التبريد
     document.getElementById("acForm").addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -541,10 +607,30 @@
         `- النوع: ${roomLabel}\n` +
         `- الأبعاد: ${length} × ${width} م (ارتفاع ${height} م)\n` +
         `- التوصية: سبلت ${recommended} طن\n` +
-        `أرغب بالاستفسار عن الأسعار أو حجز موعد.`
+        `أرغب بالاستشارة أو حجز موعد.`
       );
       document.getElementById("waLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
       document.getElementById("resultBox").style.display = "block";
+    });
+
+    // نموذج حجز الموعد
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const custName = document.getElementById("custName").value.trim();
+      const serviceType = document.getElementById("serviceType").value;
+      const prefTime = document.getElementById("prefTime").value;
+      const custArea = document.getElementById("custArea").value.trim();
+      const custNote = document.getElementById("custNote").value.trim();
+
+      let msg = `السلام عليكم، أود حجز موعد من موقع ${SHOP_NAME}:\n`;
+      msg += `- الاسم: ${custName}\n`;
+      msg += `- الخدمة: ${serviceType}\n`;
+      msg += `- الوقت المناسب: ${prefTime}\n`;
+      if (custArea) msg += `- المنطقة: ${custArea}\n`;
+      if (custNote) msg += `- ملاحظة: ${custNote}\n`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     });
   </script>
 </body>
