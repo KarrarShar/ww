@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شموع الود | AL-WUD CANDLES — إشعال الهدوء بجرأة</title>
+    
+    <!-- Google Fonts: Readex Pro for bold modern studio display & Tajawal for crisp body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,400&family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F2EA',
+                        ink: '#1A1715',
+                        sand: '#EAE0D5',
+                        terracotta: '#C86D44',
+                        amberGlow: '#E8A855',
+                        sage: '#8C9A86',
+                        plum: '#7C6E8A',
+                        muted: '#6B625B'
+                    },
+                    fontFamily: {
+                        display: ['Readex Pro', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F6F2EA;
+            color: #1A1715;
+            overflow-x: hidden;
+        }
+
+        /* 1. Continuous Infinite Marquee */
+        @keyframes marqueeRTL {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeRTL 16s linear infinite;
+            will-change: transform;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* 2. Hero Night Mode & Warm Candle Illumination */
+        #home {
+            background: linear-gradient(160deg, #0E0B0A 0%, #171210 55%, #110E0C 100%);
+            color: #F6F2EA;
+            transition: background 0.9s ease, color 0.7s ease;
+        }
+        #heroLightOverlay {
+            background:
+                radial-gradient(circle at 30% 45%, rgba(232, 168, 85, 0.30) 0%, rgba(200, 109, 68, 0.14) 36%, transparent 68%),
+                radial-gradient(circle at 72% 46%, rgba(255, 224, 166, 0.24) 0%, rgba(232, 168, 85, 0.08) 42%, transparent 72%);
+            opacity: 0;
+            transition: opacity 0.9s ease;
+        }
+        #home.hero-lit #heroLightOverlay {
+            opacity: 1;
+        }
+        #home.hero-lit {
+            background: linear-gradient(160deg, #1E1712 0%, #2A1F17 55%, #1B1410 100%);
+        }
+
+        /* 3. Calm Living Flame Flicker & Glow - Realistic Natural S-Curve Tilt */
+        @keyframes calmFlicker {
+            0%, 100% { 
+                transform: scale(1, 1) rotate(-1.2deg) skewX(-0.5deg) translateY(0); 
+                opacity: 0.95; 
+            }
+            25% { 
+                transform: scale(1.02, 0.97) rotate(1.5deg) skewX(1deg) translateY(-0.8px); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: scale(0.98, 1.03) rotate(-1.8deg) skewX(-1.2deg) translateY(0.2px); 
+                opacity: 0.93; 
+            }
+            75% { 
+                transform: scale(1.04, 0.98) rotate(1.2deg) skewX(0.8deg) translateY(-0.5px); 
+                opacity: 0.98; 
+            }
+        }
+        .flame-animate {
+            transform-origin: 150px 96px;
+            animation: calmFlicker 2.6s infinite ease-in-out;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.35s ease;
+            will-change: transform, opacity, filter;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.48; transform: scale(0.96); }
+            50% { opacity: 0.88; transform: scale(1.10); }
+        }
+        .flame-glow-pulse {
+            transform-origin: 150px 72px;
+            animation: pulseGlow 3s infinite ease-in-out;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            will-change: transform, opacity;
+        }
+
+        /* الشمعة الرئيسية مطفأة افتراضياً */
+        #heroStage.float-hero {
+            animation: none;
+            transition: transform 0.45s ease;
+        }
+        #heroStage.lighter-hover {
+            cursor: none;
+        }
+        #heroStage:not(.hero-stage-active) .hero-flame-group {
+            opacity: 0;
+            transform: scale(0.2) translateY(10px);
+            animation: none;
+            pointer-events: none;
+        }
+        #heroStage.hero-stage-active .hero-flame-group {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #heroStage:not(.hero-stage-active) .flame-glow-pulse {
+            animation: none;
+            opacity: 0;
+            transform: scale(0.75);
+        }
+
+        /* مؤشر الولاعة المخصص */
+        #lighterCursor {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 68px;
+            height: 86px;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0;
+            transform: translate3d(-200px, -200px, 0) scale(0.85);
+            transition: opacity 0.2s ease, transform 0.08s linear;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+        }
+        #lighterCursor.active {
+            opacity: 1;
+        }
+        #lighterCursor .lighter-flame {
+            opacity: 0;
+            transform: scale(0.35);
+            transition: opacity 0.2s ease, transform 0.25s ease;
+        }
+        @keyframes lighterSpark {
+            0%, 100% { transform: scale(0.94) rotate(-2deg); opacity: 0.92; }
+            50% { transform: scale(1.14) rotate(3deg); opacity: 1; }
+        }
+        #lighterCursor.igniting .lighter-flame {
+            opacity: 1;
+            animation: lighterSpark 0.28s infinite ease-in-out;
+        }
+        @media (pointer: coarse) {
+            #lighterCursor {
+                display: none !important;
+            }
+            #heroStage.lighter-hover {
+                cursor: pointer;
+            }
+        }
+
+        /* Floating Aroma Wisps */
+        @keyframes aromaFloat {
+            0% {
+                transform: translate(0px, 8px) scale(0.7);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate(var(--drift-x, 18px), -105px) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .scent-wisp {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(2px);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-scent-active .scent-wisp {
+            animation: aromaFloat var(--wisp-duration, 3.4s) infinite ease-out;
+            animation-delay: var(--wisp-delay, 0s);
+        }
+
+        #heroStage.hero-stage-active .flame-animate {
+            animation: calmFlicker 2.3s infinite ease-in-out;
+        }
+        #heroStage.hero-stage-active .flame-glow-pulse {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+            opacity: 1 !important;
+            transform: scale(1.18);
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-badge {
+            animation: floatBadge 3.2s infinite ease-in-out;
+        }
+
+        @keyframes blobDrift {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(24px, -18px) scale(1.08); }
+            66% { transform: translate(-18px, 16px) scale(0.94); }
+        }
+        .blob-animate {
+            animation: blobDrift 9s infinite ease-in-out;
+            will-change: transform;
+        }
+        .blob-animate-delayed {
+            animation: blobDrift 11s infinite ease-in-out reverse;
+            will-change: transform;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(34px) scale(0.98);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .product-card {
+            position: relative;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+        .product-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 2rem;
+            pointer-events: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .product-card .card-aura {
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .card-aura {
+            opacity: 1;
+            transform: scale(1.18);
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            display: inline-block;
+            animation: slowSpin 7s linear infinite;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F6F2EA; }
+        ::-webkit-scrollbar-thumb { background: #CBBBA8; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C86D44; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/25 selection:text-ink">
+
+    <!-- Custom Lighter Cursor -->
+    <div id="lighterCursor" aria-hidden="true">
+        <svg viewBox="0 0 80 104" class="w-full h-full overflow-visible">
+            <g class="lighter-flame" style="transform-origin: 40px 28px;">
+                <path d="M40 4 C40 4 29 18 29 26 C29 32 34 36.5 40 36.5 C46 36.5 51 32 51 26 C51 18 40 4 40 4Z" fill="#FF9E3D"/>
+                <path d="M40 13 C40 13 34.5 21 34.5 26 C34.5 29.5 37 32.5 40 32.5 C43 32.5 45.5 29.5 45.5 26 C45.5 21 40 13 40 13Z" fill="#FFF7D6"/>
+            </g>
+            <rect x="33" y="35" width="14" height="10" rx="2.5" fill="#7A746E" stroke="#1A1715" stroke-width="1.8"/>
+            <circle cx="29" cy="43" r="5" fill="#C7B9A8" stroke="#1A1715" stroke-width="1.6"/>
+            <rect x="20" y="45" width="40" height="52" rx="10" fill="#C86D44" stroke="#1A1715" stroke-width="2"/>
+            <rect x="25" y="54" width="30" height="24" rx="5" fill="#F6F2EA" stroke="#1A1715" stroke-width="1.2"/>
+            <text x="40" y="69" text-anchor="middle" font-family="Readex Pro, sans-serif" font-size="8.5" font-weight="700" fill="#1A1715">الود</text>
+        </svg>
+    </div>
+
+    <!-- Sticky Minimal Studio Header -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-ink/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex justify-between items-center h-20">
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full border border-ink/15 text-ink hover:bg-ink hover:text-paper transition-colors" aria-label="القائمة">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 17h16"/>
+                    </svg>
+                </button>
+
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-ink text-paper flex items-center justify-center group-hover:bg-terracotta transition-colors duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C12 2 8.2 6.5 8.2 10.2C8.2 12.3 9.9 14 12 14C14.1 14 15.8 12.3 15.8 10.2C15.8 6.5 12 2 12 2Z" fill="#E8A855"/>
+                            <rect x="8.5" y="15.2" width="7" height="6.8" rx="1.8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink">شموع الود</span>
+                        <span class="text-[10px] tracking-[0.22em] text-muted uppercase mt-0.5 font-medium">AL-WUD CANDLES</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-2 bg-white/70 border border-ink/10 rounded-full p-1.5 shadow-sm">
+                    <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-medium text-ink hover:bg-ink hover:text-paper transition-colors">الرئيسية</a>
+                    <a href="#shop" class="px-4 py-1.5 rounded-full text-sm font-medium text-ink hover:bg-ink hover:text-paper transition-colors">المجموعة</a>
+                    <a href="#story" class="px-4 py-1.5 rounded-full text-sm font-medium text-ink hover:bg-ink hover:text-paper transition-colors">قصتنا</a>
+                    <a href="#contact" class="px-4 py-1.5 rounded-full text-sm font-medium text-ink hover:bg-ink hover:text-paper transition-colors">تواصل</a>
+                </nav>
+
+                <button id="cartBtn" class="relative px-4 py-2.5 rounded-full bg-ink text-paper hover:bg-terracotta transition-all duration-300 flex items-center gap-2 shadow-sm group" aria-label="سلة التسوق">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="text-sm font-medium hidden sm:inline">السلة</span>
+                    <span id="cartBadge" class="bg-amberGlow text-ink text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-paper border-t border-ink/10 px-6 py-5 space-y-3 shadow-xl">
+            <a href="#home" class="block py-2 text-lg font-display font-medium border-b border-ink/10">الرئيسية</a>
+            <a href="#shop" class="block py-2 text-lg font-display font-medium border-b border-ink/10">المجموعة</a>
+            <a href="#story" class="block py-2 text-lg font-display font-medium border-b border-ink/10">قصتنا</a>
+            <a href="#contact" class="block py-2 text-lg font-display font-medium">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION (Night Mode illuminated by Candle + Lighter + 10s/20s timers)
+         ========================================== -->
+    <section id="home" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <div id="heroLightOverlay" class="absolute inset-0 pointer-events-none z-0"></div>
+        <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+        <div class="blob-animate absolute -top-24 right-10 w-[28rem] h-[28rem] bg-amberGlow/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="blob-animate-delayed absolute bottom-0 left-0 w-[26rem] h-[26rem] bg-terracotta/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+                
+                <!-- Expressive Typography -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right order-1">
+                    <div class="float-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-paper/10 backdrop-blur border border-paper/15 text-xs sm:text-sm font-medium text-paper shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amberGlow animate-ping"></span>
+                        <span>مصنوعة يدوياً بحب — موسم شتاء 2026</span>
+                    </div>
+                    
+                    <h1 class="font-display text-[2.15rem] sm:text-6xl lg:text-[4.5rem] font-bold text-paper leading-[1.3] sm:leading-[1.15] tracking-tight">
+                        نحن لا نبيع<br>
+                        <span class="font-display font-bold text-amberGlow">مجرد شموع،</span><br>
+                        <span class="text-[1.45rem] sm:text-6xl lg:text-[4.5rem] whitespace-nowrap sm:whitespace-normal">بل نصنع لحظات ودّ.</span>
+                    </h1>
+                    
+                    <p class="text-paper/80 text-base sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        متجر عراقي متخصص في صناعة الشموع المعطرة الطبيعية يدوياً بأسلوب عصري ودفئاً لا يُنسى.
+                    </p>
+                    
+                    <!-- Desktop Buttons -->
+                    <div class="hidden lg:flex flex-row items-center justify-start gap-3.5 pt-2">
+                        <a href="#shop" class="px-8 py-4 rounded-full bg-amberGlow text-ink font-display font-bold text-base hover:bg-terracotta hover:text-paper transition-all duration-300 shadow-lg hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>استكشف المتجر</span>
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/alwed_candles" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-full bg-paper/10 backdrop-blur border border-paper/25 text-paper font-display font-medium text-base hover:border-amberGlow hover:text-amberGlow transition-all duration-300 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span>@alwed_candles</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero 2x Tall Realistic Unlabeled Candle Stage with Wooden Base -->
+                <div class="lg:col-span-5 flex justify-center order-2">
+                    <div id="heroStage" class="float-hero relative w-full max-w-sm aspect-[2/3] flex items-center justify-center p-3 select-none">
+                        
+                        <div id="roomIllumination" class="absolute inset-4 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(232,168,85,0.58),rgba(200,109,68,0.18)_52%,transparent_74%)] blur-2xl opacity-0 transition-all duration-700 pointer-events-none"></div>
+                        <div class="flame-glow-pulse absolute inset-8 rounded-full bg-[radial-gradient(circle_at_50%_25%,rgba(255,224,155,0.85),transparent_62%)] blur-md pointer-events-none"></div>
+
+                        <div class="scent-wisp w-7 h-7 bg-amberGlow/45 z-10" style="left: 38%; top: 18%; --drift-x: -24px; --wisp-duration: 3.1s; --wisp-delay: 0s;"></div>
+                        <div class="scent-wisp w-9 h-9 bg-terracotta/25 z-10" style="left: 56%; top: 16%; --drift-x: 26px; --wisp-duration: 3.7s; --wisp-delay: 0.7s;"></div>
+                        <div class="scent-wisp w-6 h-6 bg-[#FFF3CE]/70 z-10" style="left: 46%; top: 14%; --drift-x: -12px; --wisp-duration: 2.9s; --wisp-delay: 1.3s;"></div>
+                        <div class="scent-wisp w-8 h-8 bg-amberGlow/35 z-10" style="left: 60%; top: 20%; --drift-x: 20px; --wisp-duration: 3.5s; --wisp-delay: 1.8s;"></div>
+                        <div class="scent-wisp w-5 h-5 bg-terracotta/30 z-10" style="left: 34%; top: 21%; --drift-x: -28px; --wisp-duration: 3.2s; --wisp-delay: 2.2s;"></div>
+
+                        <!-- 2x Tall Realistic Unlabeled Pillar Candle SVG + Warm Wooden Base -->
+                        <svg viewBox="0 0 300 440" class="w-full h-full relative z-10 drop-shadow-[0_24px_35px_rgba(0,0,0,0.55)] transition-transform duration-500">
+                            <defs>
+                                <linearGradient id="realWaxBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#9A8978"/>
+                                    <stop offset="18%" stop-color="#DFD3C3"/>
+                                    <stop offset="44%" stop-color="#F7EFE4"/>
+                                    <stop offset="72%" stop-color="#DFD0BD"/>
+                                    <stop offset="100%" stop-color="#8A7765"/>
+                                </linearGradient>
+                                <radialGradient id="waxPool" cx="50%" cy="48%" r="52%">
+                                    <stop offset="0%" stop-color="#FFF4DA"/>
+                                    <stop offset="60%" stop-color="#EAD8C0"/>
+                                    <stop offset="100%" stop-color="#BFA992"/>
+                                </radialGradient>
+                                <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFE09E" stop-opacity="0.88"/>
+                                    <stop offset="50%" stop-color="#E8A855" stop-opacity="0.32"/>
+                                    <stop offset="100%" stop-color="#C86D44" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="innerWaxDrip" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FAF3E8"/>
+                                    <stop offset="100%" stop-color="#D8C8B6"/>
+                                </linearGradient>
+                                <linearGradient id="woodBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#4A2E1B"/>
+                                    <stop offset="22%" stop-color="#7A4E31"/>
+                                    <stop offset="48%" stop-color="#966442"/>
+                                    <stop offset="76%" stop-color="#6E4429"/>
+                                    <stop offset="100%" stop-color="#3E2515"/>
+                                </linearGradient>
+                                <linearGradient id="woodTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#5C3A23"/>
+                                    <stop offset="50%" stop-color="#8A5A3A"/>
+                                    <stop offset="100%" stop-color="#4D2F1B"/>
+                                </linearGradient>
+                                <linearGradient id="brassTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#9A6B35"/>
+                                    <stop offset="35%" stop-color="#E8A855"/>
+                                    <stop offset="68%" stop-color="#C86D44"/>
+                                    <stop offset="100%" stop-color="#8A5E2C"/>
+                                </linearGradient>
+
+                                <!-- Realistic Flame Gradients -->
+                                <radialGradient id="flameBlueBase" cx="50%" cy="85%" r="35%">
+                                    <stop offset="0%" stop-color="#4D96FF" stop-opacity="0.95"/>
+                                    <stop offset="45%" stop-color="#2B6BDB" stop-opacity="0.65"/>
+                                    <stop offset="100%" stop-color="#1E3E8C" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="flameCore" x1="50%" y1="100%" x2="45%" y2="0%">
+                                    <stop offset="0%" stop-color="#FF521C"/>
+                                    <stop offset="25%" stop-color="#FF8329"/>
+                                    <stop offset="55%" stop-color="#FFB338"/>
+                                    <stop offset="85%" stop-color="#FFE973"/>
+                                    <stop offset="100%" stop-color="#FFF8D1"/>
+                                </linearGradient>
+                                <radialGradient id="flameInnerGlow" cx="48%" cy="55%" r="48%">
+                                    <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.98"/>
+                                    <stop offset="40%" stop-color="#FFE885" stop-opacity="0.85"/>
+                                    <stop offset="75%" stop-color="#FF9626" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#E85B1E" stop-opacity="0"/>
+                                </radialGradient>
+
+                                <mask id="woodRimMask">
+                                    <rect x="0" y="0" width="300" height="440" fill="#FFFFFF"/>
+                                    <path d="M84 112 L216 112 L216 392 C216 399 84 399 84 392 Z" fill="#000000"/>
+                                </mask>
+                                <mask id="brassCollarMask">
+                                    <rect x="0" y="0" width="300" height="440" fill="#FFFFFF"/>
+                                    <rect x="86" y="112" width="128" height="279" fill="#000000"/>
+                                </mask>
+                            </defs>
+
+                            <!-- Ground Shadow under Wooden Base -->
+                            <ellipse cx="150" cy="424" rx="116" ry="13" fill="#000000" opacity="0.62"/>
+
+                            <!-- Warm Walnut Wooden Candle Base -->
+                            <ellipse cx="150" cy="406" rx="106" ry="18" fill="url(#woodBase)"/>
+                            <path d="M44 406 A106 18 0 0 0 256 406" fill="none" stroke="#3A2213" stroke-width="1.4"/>
+                            <path d="M44 394 C44 406 256 406 256 394 L244 410 C244 419 56 419 56 410 Z" fill="url(#woodBase)"/>
+                            <path d="M64 406 C115 412 185 412 236 406" stroke="#2D1A0E" stroke-width="1.1" fill="none" opacity="0.45"/>
+                            <path d="M78 412 C125 416 175 416 222 412" stroke="#B6825B" stroke-width="0.9" fill="none" opacity="0.25"/>
+                            <ellipse cx="150" cy="394" rx="106" ry="15" fill="url(#woodTop)"/>
+                            <ellipse cx="150" cy="394" rx="106" ry="15" fill="none" stroke="#A97752" stroke-width="1.1" mask="url(#woodRimMask)"/>
+                            <ellipse cx="150" cy="394" rx="74" ry="10" fill="#3B2314" opacity="0.68"/>
+
+                            <!-- 1. 2x Tall Pillar Body -->
+                            <path d="M84 112 C84 103 216 103 216 112 L216 390 C216 401 84 401 84 390 Z" fill="url(#realWaxBody)"/>
+
+                            <!-- Subtle Brass Ring Collar -->
+                            <ellipse cx="150" cy="392" rx="68" ry="8" fill="none" stroke="url(#brassTrim)" stroke-width="2.2" opacity="0.88" mask="url(#brassCollarMask)"/>
+
+                            <!-- Melted Wax Drips -->
+                            <path d="M108 116 C108 138 104 162 109 175 C115 186 121 172 121 150 L121 118 Z" fill="url(#innerWaxDrip)" opacity="0.88"/>
+                            <path d="M180 115 C180 135 176 156 182 167 C187 175 191 162 191 142 L191 116 Z" fill="url(#innerWaxDrip)" opacity="0.82"/>
+                            <path d="M133 119 C133 134 131 146 135 152 C139 156 142 146 142 133 L142 119 Z" fill="url(#innerWaxDrip)" opacity="0.72"/>
+
+                            <!-- 2. Top Melted Wax Pool -->
+                            <ellipse cx="150" cy="112" rx="66" ry="14" fill="url(#waxPool)" stroke="#EFE3D3" stroke-width="1"/>
+                            <ellipse cx="150" cy="112" rx="43" ry="8.5" fill="#FFF8EC" opacity="0.72"/>
+
+                            <!-- 3. Charred Wick -->
+                            <path d="M150 113 L150 94" stroke="#100E0D" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M150 106 L150.5 94.5" stroke="#2D241E" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="150" cy="94" r="1.8" fill="#140F0D"/>
+
+                            <!-- 4. Flame Outer Glow Halo -->
+                            <circle class="flame-glow-pulse" cx="150" cy="72" r="58" fill="url(#flameHalo)"/>
+
+                            <!-- 5. Realistic Organic Flame -->
+                            <g class="hero-flame-group" style="transform-origin: 150px 96px;">
+                                <g class="flame-animate">
+                                    <path d="M150 97 
+                                             C141 97, 131 84, 132 68 
+                                             C132 50, 144 32, 148 18 
+                                             C149.2 14, 151.5 14, 152.2 18 
+                                             C155.5 30, 168.5 48, 168 66 
+                                             C167.5 83, 159 97, 150 97 Z" 
+                                          fill="url(#flameCore)"/>
+                                    <path d="M150 95 
+                                             C144 95, 136 85, 137 70 
+                                             C137 54, 145 36, 148.5 24 
+                                             C149.3 21, 151 21, 151.5 24 
+                                             C153.5 35, 163.5 52, 163 68 
+                                             C162.5 82, 156 95, 150 95 Z" 
+                                          fill="url(#flameInnerGlow)"/>
+                                    <path d="M150 91 
+                                             C146 91, 141 83, 141 72 
+                                             C141 61, 146 45, 149 33 
+                                             C149.5 30.5, 150.5 30.5, 151 33 
+                                             C153 44, 159 59, 158.5 71 
+                                             C158 82, 154 91, 150 91 Z" 
+                                          fill="#FFFFFF" opacity="0.94"/>
+                                    <path d="M150 97
+                                             C143 97, 138 92, 139 86
+                                             C140 82, 145 81, 150 81
+                                             C155 81, 160 82, 161 86
+                                             C162 92, 157 97, 150 97 Z" 
+                                          fill="url(#flameBlueBase)"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Mobile-Only Buttons (Below Hero Candle Stage) -->
+                <div class="flex lg:hidden flex-col sm:flex-row items-center justify-center gap-3 pt-2 order-3">
+                    <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-full bg-amberGlow text-ink font-display font-bold text-base hover:bg-terracotta hover:text-paper transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                        <span>استكشف المتجر</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/alwed_candles" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-full bg-paper/10 backdrop-blur border border-paper/25 text-paper font-display font-medium text-base hover:border-amberGlow hover:text-amberGlow transition-all duration-300 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>@alwed_candles</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Infinite Fast Editorial Marquee Banner -->
+        <div class="mt-14 bg-paper/5 text-paper py-3.5 overflow-hidden border-y border-paper/10 relative z-10">
+            <div class="marquee-track font-display text-sm sm:text-base font-medium tracking-wide">
+                <div class="flex items-center gap-10 px-5">
+                    <span><span class="text-amberGlow">✦</span> زيوت عطرية فاخرة</span>
+                    <span><span class="text-amberGlow">✦</span> أعمال الريزن</span>
+                    <span><span class="text-amberGlow">✦</span> قطع حجرية</span>
+                    <span><span class="text-amberGlow">✦</span> هدايا تغلف بأناقة</span>
+                    <span><span class="text-amberGlow">✦</span> توصيل لجميع المحافظات</span>
+                </div>
+                <div class="flex items-center gap-10 px-5" aria-hidden="true">
+                    <span><span class="text-amberGlow">✦</span> زيوت عطرية فاخرة</span>
+                    <span><span class="text-amberGlow">✦</span> أعمال الريزن</span>
+                    <span><span class="text-amberGlow">✦</span> قطع حجرية</span>
+                    <span><span class="text-amberGlow">✦</span> هدايا تغلف بأناقة</span>
+                    <span><span class="text-amberGlow">✦</span> توصيل لجميع المحافظات</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PRODUCT SHOWCASE
+         ========================================== -->
+    <section id="shop" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <span class="text-terracotta font-display text-sm font-semibold">مجموعة شموع الود</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-ink tracking-tight">اختر مزاجك اليوم</h2>
+                </div>
+                <p id="resultsCounter" class="text-sm font-medium text-muted bg-white/75 border border-ink/10 px-4 py-2 rounded-full self-start md:self-auto">
+                    عرض 8 منتجات مميزة
+                </p>
+            </div>
+
+            <div id="filterBar" class="reveal flex flex-wrap gap-2.5 mb-12">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-display font-medium bg-ink text-paper shadow-sm transition-all duration-300">الكل</button>
+                <button data-filter="candles" class="filter-btn px-5 py-2.5 rounded-full text-sm font-display font-medium bg-white border border-ink/15 text-ink hover:border-ink transition-all duration-300">شموع معطرة</button>
+                <button data-filter="resin" class="filter-btn px-5 py-2.5 rounded-full text-sm font-display font-medium bg-white border border-ink/15 text-ink hover:border-ink transition-all duration-300">الريزن</button>
+                <button data-filter="stone" class="filter-btn px-5 py-2.5 rounded-full text-sm font-display font-medium bg-white border border-ink/15 text-ink hover:border-ink transition-all duration-300">قطع حجرية</button>
+                <button data-filter="favors" class="filter-btn px-5 py-2.5 rounded-full text-sm font-display font-medium bg-white border border-ink/15 text-ink hover:border-ink transition-all duration-300">توزيعات</button>
+            </div>
+
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-9"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STORY SECTION
+         ========================================== -->
+    <section id="story" class="reveal py-16 lg:py-24 bg-ink text-paper rounded-[2.5rem] sm:rounded-[3.5rem] mx-2 sm:mx-6 my-8 overflow-hidden relative">
+        <div class="blob-animate absolute -top-20 -left-20 w-80 h-80 bg-terracotta/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+            <div class="max-w-3xl mb-14 space-y-4">
+                <span class="text-amberGlow font-display text-sm font-semibold">قصتنا</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight">
+                    لماذا نصنع كل شمعة <span class="font-serif italic text-amberGlow">بأيدينا؟</span>
+                </h2>
+                <p class="text-paper/75 text-lg leading-relaxed">
+                    بدأت «شموع الود» من فكرة بسيطة: أن يكون للمنزل رائحة دافئة تعبّر عن أصحابه، خالية من الدخان والسموم، وتمنحك سبباً صغيراً لتبتسم كل مساء.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="reveal bg-paper/5 border border-paper/10 p-8 rounded-3xl hover:bg-paper/10 transition-colors duration-300 space-y-4">
+                    <span class="font-display text-4xl font-bold text-amberGlow">01</span>
+                    <h3 class="font-display text-2xl font-bold">شمع صويا نباتي 100%</h3>
+                    <p class="text-paper/70 text-sm leading-relaxed">نستخدم شمع الصويا الطبيعي الصديق للبيئة لاحتراق أنظف وأطول بنسبة 40% مقارنة بشمع البارافين التقليدي.</p>
+                </div>
+                <div class="reveal bg-paper/5 border border-paper/10 p-8 rounded-3xl hover:bg-paper/10 transition-colors duration-300 space-y-4" style="transition-delay: 120ms;">
+                    <span class="font-display text-4xl font-bold text-terracotta">02</span>
+                    <h3 class="font-display text-2xl font-bold">تركيبات عطرية مدروسة</h3>
+                    <p class="text-paper/70 text-sm leading-relaxed">كل رائحة تُختبر لأسابيع حتى تتوازن النفحات العليا والقاعدة، فتملأ الغرفة بهدوء دون أن تكون مزعجة.</p>
+                </div>
+                <div class="reveal bg-paper/5 border border-paper/10 p-8 rounded-3xl hover:bg-paper/10 transition-colors duration-300 space-y-4" style="transition-delay: 240ms;">
+                    <span class="font-display text-4xl font-bold text-sage">03</span>
+                    <h3 class="font-display text-2xl font-bold">تغليف يليق بالهدية</h3>
+                    <p class="text-paper/70 text-sm leading-relaxed">سواء كانت لنفسك أو لمن تحب، تصل شموع الود داخل تغليف فاخر وآمن لجميع محافظات العراق.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ink/10">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="font-display text-3xl font-bold text-ink">شموع الود</span>
+                        <span class="text-xs tracking-[0.2em] text-terracotta font-semibold">AL-WUD</span>
+                    </div>
+                    <p class="text-muted text-sm leading-relaxed max-w-sm">
+                        متجر عراقي متخصص في صناعة الشموع المعطرة الطبيعية يدوياً بأسلوب عصري ودفئاً لا يُنسى.
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://www.instagram.com/alwed_candles" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-ink/15 text-sm font-display font-medium text-ink hover:bg-ink hover:text-paper transition-colors shadow-sm">
+                            <svg class="w-4 h-4 text-terracotta" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span>تابعنا على إنستغرام @alwed_candles</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display text-base font-bold text-ink">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#home" class="hover:text-terracotta transition-colors">الرئيسية</a></li>
+                        <li><a href="#shop" class="hover:text-terracotta transition-colors">جميع المنتجات</a></li>
+                        <li><a href="#story" class="hover:text-terracotta transition-colors">قصتنا</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-display text-base font-bold text-ink">كن أول من يعرف عن الروائح الجديدة</h4>
+                    <form id="newsletterForm" class="flex gap-2">
+                        <input type="email" required placeholder="بريدك الإلكتروني" class="flex-1 px-4 py-2.5 rounded-full bg-white border border-ink/15 text-ink placeholder-muted/70 text-sm focus:outline-none focus:border-ink">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-display font-medium hover:bg-terracotta transition-colors">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted">
+                <p>© 2026 شموع الود (AL-WUD CANDLES). جميع الحقوق محفوظة.</p>
+                <a href="#home" class="px-4 py-1.5 rounded-full bg-white border border-ink/10 hover:bg-ink hover:text-paper font-medium transition-colors">العودة إلى الأعلى ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-paper z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <div class="p-6 border-b border-ink/10 flex items-center justify-between bg-white/60">
+            <h3 class="font-display text-2xl font-bold text-ink">سلة التسوق</h3>
+            <button id="closeCartBtn" class="p-2 rounded-full hover:bg-ink/10 text-ink transition-colors" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="freeShippingBar" class="px-6 py-3 bg-sand/45 border-b border-ink/10 hidden">
+            <p id="freeShippingText" class="text-xs font-medium text-ink mb-1.5"></p>
+            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+                <div id="freeShippingProgress" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+        <div id="cartFooter" class="p-6 border-t border-ink/10 bg-white/70 space-y-4 hidden">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-muted"><span>المجموع الفرعي</span><span id="cartSubtotal" class="font-medium text-ink">0 د.ع</span></div>
+                <div class="flex justify-between text-muted"><span>التوصيل التقديري</span><span id="cartDelivery" class="font-medium text-ink">5,000 د.ع</span></div>
+                <div class="border-t border-ink/10 pt-2.5 flex justify-between text-base font-bold text-ink"><span>الإجمالي النهائي</span><span id="cartTotal" class="text-terracotta">0 د.ع</span></div>
+            </div>
+            <button id="openCheckoutBtn" class="w-full py-3.5 rounded-full bg-ink text-paper font-display font-medium hover:bg-terracotta transition-all duration-300 shadow-md">إتمام الطلب</button>
+        </div>
+    </aside>
+
+    <!-- Quick-View Modal -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/55 backdrop-blur-sm">
+        <div class="bg-paper rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-ink/10 relative">
+            <button id="closeProductModal" class="absolute top-4 left-4 z-10 p-2 rounded-full bg-white/90 hover:bg-ink hover:text-paper text-ink transition-colors shadow-sm" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+        <div class="bg-paper rounded-[2rem] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-ink/10 relative max-h-[90vh] overflow-y-auto">
+            <button id="closeCheckoutModal" class="absolute top-5 left-5 p-2 rounded-full hover:bg-ink/10 text-ink transition-colors" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="checkoutFormView">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-1">إتمام الطلب</h3>
+                <p class="text-muted text-sm mb-6">الدفع عند الاستلام متاح لجميع المحافظات — ويتم تجهيز رسالة الطلب لحساب <strong class="text-ink">@alwed_candles</strong>.</p>
+                <form id="checkoutForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-ink mb-1.5">الاسم الكامل</label>
+                        <input id="customerName" type="text" required placeholder="مثال: سارة علي" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:outline-none focus:border-ink text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-ink mb-1.5">رقم الهاتف</label>
+                        <input id="customerPhone" type="tel" required pattern="07[0-9]{9}" title="يرجى إدخال رقم هاتف عراقي صحيح مكون من 11 رقماً يبدأ بـ 07" placeholder="07XX XXX XXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:outline-none focus:border-ink text-sm text-right" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-ink mb-1.5">المحافظة</label>
+                        <select id="customerCity" required class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:outline-none focus:border-ink text-sm">
+                            <option value="">اختر المحافظة...</option>
+                            <option value="بغداد">بغداد</option>
+                            <option value="ميسان">ميسان</option>
+                            <option value="البصرة">البصرة</option>
+                            <option value="النجف">النجف الأشرف</option>
+                            <option value="كربلاء">كربلاء المقدسة</option>
+                            <option value="أربيل">أربيل</option>
+                            <option value="الموصل">الموصل</option>
+                            <option value="بابل">بابل</option>
+                            <option value="ذي قار">ذي قار</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-ink mb-1.5">العنوان التفصيلي</label>
+                        <textarea id="customerAddress" rows="2" required placeholder="المنطقة، الشارع، أقرب نقطة دالة" class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 focus:outline-none focus:border-ink text-sm resize-none"></textarea>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-ink/10 flex justify-between items-center text-sm font-bold text-ink">
+                        <span>المبلغ المطلوب عند الاستلام:</span>
+                        <span id="checkoutTotalAmount" class="text-terracotta text-base">0 د.ع</span>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-paper font-display font-medium hover:bg-terracotta transition-all duration-300 shadow-md">تأكيد الطلب ونسخ الرسالة</button>
+                </form>
+            </div>
+            <div id="checkoutSuccessView" class="hidden text-center py-5 space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-display text-3xl font-bold text-ink">تم تجهيز طلبك!</h3>
+                <p class="text-muted text-sm leading-relaxed">تم نسخ تفاصيل الطلب إلى الحافظة. افتح حساب <strong class="text-ink">@alwed_candles</strong> وألصق الرسالة لإرسال الطلب فوراً.</p>
+                <div class="bg-white border border-ink/10 py-2.5 px-5 rounded-full inline-block text-sm text-ink">رقم الطلب: <span id="orderNumberDisplay" class="font-bold text-terracotta">#WD-2026</span></div>
+                <textarea id="orderSummaryBox" readonly rows="6" class="w-full text-right text-xs bg-white border border-ink/15 rounded-2xl p-3.5 text-ink focus:outline-none"></textarea>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2 justify-center">
+                    <a id="sendInstagramOrderBtn" href="https://www.instagram.com/alwed_candles" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-terracotta text-paper text-sm font-display font-medium hover:bg-ink transition-colors shadow-md">فتح إنستغرام @alwed_candles</a>
+                    <button id="copySummaryAgainBtn" type="button" class="px-5 py-3 rounded-full bg-white border border-ink/15 text-ink text-sm font-display font-medium hover:border-ink transition-colors">نسخ النص مجدداً</button>
+                </div>
+                <div class="pt-1">
+                    <button id="doneOrderBtn" class="text-xs text-muted hover:text-ink underline underline-offset-4">العودة للمتجر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-ink text-paper px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium hidden">
+        <span class="w-2.5 h-2.5 rounded-full bg-amberGlow animate-ping"></span>
+        <span id="toastMessage">تمت الإضافة للسلة</span>
+    </div>
+
+    <script>
+        const INSTAGRAM_HANDLE = 'alwed_candles';
+        const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}`;
+
+        // 1. Floating Scent Particles Canvas (Runs for 20s after ignition)
+        let scentBoostActive = false;
+        let scentParticleOpacity = 0;
+
+        function initHeroParticles() {
+            const canvas = document.getElementById('heroParticles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            });
+
+            const particles = Array.from({ length: 48 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.8 + 1.2,
+                vx: (Math.random() - 0.5) * 0.55,
+                vy: -(Math.random() * 0.8 + 0.25),
+                phase: Math.random() * Math.PI * 2,
+                alpha: Math.random() * 0.65 + 0.2,
+                color: Math.random() > 0.45 ? '#E8A855' : '#C86D44'
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                const targetOpacity = scentBoostActive ? 1 : 0;
+                scentParticleOpacity += (targetOpacity - scentParticleOpacity) * 0.06;
+
+                if (scentParticleOpacity > 0.01) {
+                    const speedMultiplier = 1.9;
+                    const radiusMultiplier = 1.25;
+
+                    for (const p of particles) {
+                        p.phase += 0.025 * speedMultiplier;
+                        p.x += p.vx * speedMultiplier + Math.sin(p.phase) * 0.35;
+                        p.y += p.vy * speedMultiplier;
+
+                        if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
+                        if (p.x < -12) p.x = width + 12;
+                        if (p.x > width + 12) p.x = -12;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r * radiusMultiplier, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = Math.min(0.95, p.alpha * 1.35 * scentParticleOpacity);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // 2. Scroll Reveal Observer
+        let revealObserver;
+        function setupScrollReveal() {
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        }
+
+        // 3. Lighter Cursor (Ignites first -> then lights candle near wick) + 10s Flame / 20s Scent Timers
+        let flameOffTimer = null;
+        let scentOffTimer = null;
+
+        function setupInteractiveFlames() {
+            const heroSection = document.getElementById('home');
+            const heroStage = document.getElementById('heroStage');
+            const lighterCursor = document.getElementById('lighterCursor');
+
+            if (heroStage && !heroStage.dataset.flameBound) {
+                heroStage.dataset.flameBound = 'true';
+                const heroFlame = heroStage.querySelector('.flame-animate');
+                const heroGlow = heroStage.querySelector('.flame-glow-pulse');
+                const roomIllumination = document.getElementById('roomIllumination');
+
+                const igniteHeroCandle = () => {
+                    clearTimeout(flameOffTimer);
+                    clearTimeout(scentOffTimer);
+
+                    scentBoostActive = true;
+                    heroSection.classList.add('hero-lit');
+                    heroStage.classList.add('hero-stage-active', 'hero-scent-active');
+                    if (lighterCursor) lighterCursor.classList.add('igniting');
+
+                    if (roomIllumination) {
+                        roomIllumination.style.opacity = '1';
+                        roomIllumination.style.transform = 'scale(1.08)';
+                    }
+
+                    flameOffTimer = setTimeout(() => {
+                        heroSection.classList.remove('hero-lit');
+                        heroStage.classList.remove('hero-stage-active');
+                        if (roomIllumination) {
+                            roomIllumination.style.opacity = '0';
+                            roomIllumination.style.transform = 'scale(1)';
+                        }
+                        if (heroFlame) {
+                            heroFlame.style.animationPlayState = 'running';
+                            heroFlame.style.transform = '';
+                            heroFlame.style.filter = '';
+                        }
+                        if (heroGlow) heroGlow.style.opacity = '';
+                    }, 10000);
+
+                    scentOffTimer = setTimeout(() => {
+                        scentBoostActive = false;
+                        heroStage.classList.remove('hero-scent-active');
+                    }, 20000);
+                };
+
+                const isNearWick = (clientX, clientY) => {
+                    const rect = heroStage.getBoundingClientRect();
+                    const wickX = rect.left + rect.width * 0.5;
+                    const wickY = rect.top + rect.height * 0.22;
+                    const dist = Math.hypot(clientX - wickX, clientY - wickY);
+                    return dist <= Math.min(rect.width, rect.height) * 0.30;
+                };
+
+                heroStage.addEventListener('mouseenter', (e) => {
+                    heroStage.classList.add('lighter-hover');
+                    if (lighterCursor) {
+                        lighterCursor.classList.add('active', 'igniting');
+                        lighterCursor.style.transform = `translate3d(${e.clientX - 34}px, ${e.clientY - 26}px, 0) scale(1)`;
+                    }
+                    if (isNearWick(e.clientX, e.clientY)) {
+                        igniteHeroCandle();
+                    }
+                });
+
+                heroStage.addEventListener('mousemove', (e) => {
+                    if (lighterCursor) {
+                        lighterCursor.classList.add('active', 'igniting');
+                        lighterCursor.style.transform = `translate3d(${e.clientX - 34}px, ${e.clientY - 26}px, 0) scale(1)`;
+                    }
+
+                    if (isNearWick(e.clientX, e.clientY) && !heroStage.classList.contains('hero-stage-active')) {
+                        igniteHeroCandle();
+                    }
+
+                    if (!heroFlame || !heroStage.classList.contains('hero-stage-active')) return;
+                    const rect = heroStage.getBoundingClientRect();
+                    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+
+                    const tilt = (-relX * 16).toFixed(2);
+                    const skew = (-relX * 6).toFixed(2);
+                    const liftScale = (1.04 + Math.max(0, -relY) * 0.08).toFixed(2);
+                    const shiftX = (-relX * 6).toFixed(2);
+
+                    heroFlame.style.animationPlayState = 'paused';
+                    heroFlame.style.transform = `translateX(${shiftX}px) rotate(${tilt}deg) skewX(${skew}deg) scale(1.02, ${liftScale})`;
+                    heroFlame.style.filter = 'drop-shadow(0 0 14px rgba(255, 214, 130, 0.98))';
+                    if (heroGlow) heroGlow.style.opacity = '1';
+                });
+
+                heroStage.addEventListener('mouseleave', () => {
+                    heroStage.classList.remove('lighter-hover');
+                    if (lighterCursor) lighterCursor.classList.remove('active', 'igniting');
+                    if (heroFlame && heroStage.classList.contains('hero-stage-active')) {
+                        heroFlame.style.animationPlayState = 'running';
+                        heroFlame.style.transform = '';
+                        heroFlame.style.filter = '';
+                    }
+                });
+
+                heroStage.addEventListener('click', () => {
+                    igniteHeroCandle();
+                });
+            }
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (card.dataset.flameBound) return;
+                card.dataset.flameBound = 'true';
+                const flame = card.querySelector('.flame-animate');
+                if (!flame) return;
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+                    const tilt = (-relX * 14).toFixed(2);
+                    const shiftX = (-relX * 5).toFixed(2);
+
+                    flame.style.animationPlayState = 'paused';
+                    flame.style.transform = `translateX(${shiftX}px) rotate(${tilt}deg) scale(1.05)`;
+                    flame.style.filter = 'drop-shadow(0 0 8px rgba(232, 168, 85, 0.9))';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    flame.style.animationPlayState = 'running';
+                    flame.style.transform = '';
+                    flame.style.filter = '';
+                });
+            });
+        }
+
+        // 4. Products Data (Mapped to: candles, resin, stone, favors)
+        const products = [
+            { id: 1, image: '', name: 'دفء الفانيليا والعود', tags: ['candles'], tagLabel: 'شموع معطرة', mood: 'دافئ وفخم', notes: 'فانيليا مدغشقر، عود شرقي، عنبر دافئ', burnTime: '45 ساعة', weight: '250 غم', price: 28000, jarColor: '#D6C2B0', labelAccent: '#C86D44', bgFrom: '#F3E8DC', bgTo: '#E4CEB8', auraColor: 'rgba(200, 109, 68, 0.30)', description: 'مزيج آسر يجمع بين حلاوة الفانيليا الناعمة وعمق العود الشرقي، مثالي لأمسيات الشتاء الهادئة.' },
+            { id: 2, image: '', name: 'سكون اللافندر والعنبر', tags: ['candles', 'favors'], tagLabel: 'شموع معطرة • توزيعات', mood: 'استرخاء وهدوء', notes: 'لافندر فرنسي، عنبر دافئ، مسك أبيض', burnTime: '40 ساعة', weight: '220 غم', price: 24000, jarColor: '#DCD6E2', labelAccent: '#7C6E8A', bgFrom: '#F2EEF5', bgTo: '#E1D9E8', auraColor: 'rgba(124, 110, 138, 0.30)', description: 'رائحة مهدئة للأعصاب تساعد على الاسترخاء والنوم العميق، صُنعت خصيصاً لروتينك المسائي.' },
+            { id: 3, image: '', name: 'صينية ريزن رخامية ذهبية', tags: ['resin'], tagLabel: 'الريزن', mood: 'متزن وعصري', notes: 'ريزن شفاف عالي اللمعان، لمسات ورق ذهب', burnTime: 'دائم', weight: '340 غم', price: 30000, jarColor: '#CBB8A5', labelAccent: '#8C6239', bgFrom: '#EFE9E1', bgTo: '#DCD0C1', auraColor: 'rgba(140, 98, 57, 0.28)', description: 'قطعة ريزن مصبوبة يدوياً بتفاصيل رخامية أنيقة لتنظيم الشموع أو الإكسسوارات.' },
+            { id: 4, image: '', name: 'قاعدة حجرية منحوتة للشموع', tags: ['stone'], tagLabel: 'قطع حجرية', mood: 'منعش ونقي', notes: 'جبس معالج، ملمس حجري طبيعي، تشطيب غير لامع', burnTime: 'دائم', weight: '260 غم', price: 25000, jarColor: '#EBE4D8', labelAccent: '#8C9A86', bgFrom: '#F1F4EF', bgTo: '#DFE6DB', auraColor: 'rgba(140, 154, 134, 0.32)', description: 'قطعة حجرية ناعمة تمنح الزوايا حضوراً معمارياً هادئاً وتناسب الشموع العمودية.' },
+            { id: 5, image: '', name: 'توزيعات عطر الورد والبرغموت', tags: ['favors', 'candles'], tagLabel: 'توزيعات', mood: 'مبهج وحيوي', notes: 'برتقال أحمر، ورد طبيعي، تغليف مناسبات', burnTime: '20 ساعة', weight: '6 × 70 غم', price: 22000, jarColor: '#EBD6C3', labelAccent: '#D97B3F', bgFrom: '#FAF0E6', bgTo: '#F2D6B8', auraColor: 'rgba(232, 168, 85, 0.36)', description: 'توليفة مبهجة ومنعشة مخصصة للأعراس والاستقبالات والمناسبات الخاصة.' },
+            { id: 6, image: '', name: 'مبشرة وحامل ريزن عضوي', tags: ['resin', 'stone'], tagLabel: 'الريزن • قطع حجرية', mood: 'مرحب ودافئ', notes: 'ريزن مع تطعيم حجري، حواف عضوية', burnTime: 'دائم', weight: '220 غم', price: 24000, jarColor: '#E6D1D3', labelAccent: '#A65D66', bgFrom: '#F7ECEE', bgTo: '#EAD0D4', auraColor: 'rgba(166, 93, 102, 0.30)', description: 'دمج فني بين لمعان الريزن وملمس الحجر لإضافة لمسة دافئة على طاولتك.' },
+            { id: 7, image: '', name: 'مجموعة هدايا وتوزيعات الود', tags: ['favors', 'candles'], tagLabel: 'توزيعات', mood: 'إهداء فاخر', notes: '3 شموع (عود، عنبر، فانيليا) مع علبة فاخرة', burnTime: '90+ ساعة', weight: '3 × 150 غم', price: 58000, jarColor: '#D8C3AE', labelAccent: '#9A6B45', bgFrom: '#F5EFE6', bgTo: '#E5D3BD', auraColor: 'rgba(154, 107, 69, 0.32)', description: 'صندوق إهداء فاخر مغلف بشريط حريري مع بطاقة إهداء مخصصة لكل المناسبات السعيدة.' },
+            { id: 8, image: '', name: 'مجموعة أحجار ديكور بالعنبر', tags: ['stone', 'candles'], tagLabel: 'قطع حجرية', mood: 'أجواء مقهى', notes: 'قطع حجرية معطرة بالقهوة والعنبر الدافئ', burnTime: '45 ساعة', weight: '250 غم', price: 27000, jarColor: '#C4B3A4', labelAccent: '#5C4332', bgFrom: '#EFEAE5', bgTo: '#D9CEC3', auraColor: 'rgba(92, 67, 50, 0.30)', description: 'أحجار ديكورية معطرة بنفحات القهوة المحمصة والعنبر للأدراج والخزائن والمساحات الصغيرة.' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('alwud_cart') || '[]');
+        let currentFilter = 'all';
+
+        function formatPrice(num) { return num.toLocaleString('en-US') + ' د.ع'; }
+
+        function createProductVisual(product, idx = 0) {
+            if (product.image) return `<img src="${product.image}" alt="${product.name}" class="w-44 h-44 sm:w-48 sm:h-48 object-cover rounded-2xl mx-auto relative z-10 shadow-md transition-transform duration-500 group-hover:scale-105">`;
+            const delay = (idx % 4) * 0.25;
+            return `
+                <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48 mx-auto relative z-10 transition-transform duration-500 group-hover:scale-105">
+                    <circle class="flame-glow-pulse" cx="110" cy="68" r="50" fill="${product.labelAccent}" opacity="0.22" style="animation-delay: ${delay}s"/>
+                    <g class="flame-animate" style="animation-delay: ${delay}s">
+                        <path d="M110 32 C110 32 97 54 97 67 C97 74.5 103 80 110 80 C117 80 123 74.5 123 67 C123 54 110 32 110 32Z" fill="#E69A4C"/>
+                        <path d="M110 46 C110 46 102.5 60 102.5 67 C102.5 71.5 106 75.5 110 75.5 C114 75.5 117.5 71.5 117.5 67 C117.5 60 110 46 110 46Z" fill="#FFF5CC"/>
+                    </g>
+                    <line x1="110" y1="78" x2="110" y2="88" stroke="#1A1715" stroke-width="2.6" stroke-linecap="round"/>
+                    <ellipse cx="110" cy="196" rx="54" ry="8" fill="#1A1715" opacity="0.12"/>
+                    <rect x="60" y="88" width="100" height="106" rx="18" fill="${product.jarColor}" stroke="#A89888" stroke-width="0.8"/>
+                    <ellipse cx="110" cy="90" rx="47" ry="9" fill="#FAF5EE"/>
+                </svg>
+            `;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const filtered = currentFilter === 'all' ? products : products.filter(p => p.tags.includes(currentFilter));
+            document.getElementById('resultsCounter').textContent = `عرض ${filtered.length} منتجات مميزة`;
+
+            grid.innerHTML = filtered.map((product, idx) => `
+                <article class="reveal product-card group bg-white rounded-[2rem] border border-ink/10 overflow-hidden shadow-sm hover:shadow-2xl flex flex-col" style="transition-delay: ${(idx % 3) * 80}ms">
+                    <div onclick="openQuickView(${product.id})" class="relative pt-8 pb-6 px-6 cursor-pointer flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, ${product.bgFrom}, ${product.bgTo});">
+                        <div class="card-aura absolute inset-0 opacity-0 pointer-events-none" style="background: radial-gradient(circle at 50% 35%, ${product.auraColor}, transparent 68%);"></div>
+                        <span class="absolute top-4 right-4 z-20 px-3 py-1 rounded-full bg-paper/90 border border-ink/10 text-[11px] font-display font-medium text-ink">${product.tagLabel}</span>
+                        <span class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-ink/85 text-paper text-[11px] font-medium">${product.burnTime}</span>
+                        ${createProductVisual(product, idx)}
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-xs font-display font-semibold text-terracotta">${product.mood}</span>
+                            <button onclick="openQuickView(${product.id})" class="text-xs text-muted hover:text-ink underline underline-offset-4">تفاصيل سريعة</button>
+                        </div>
+                        <h3 onclick="openQuickView(${product.id})" class="font-display text-xl sm:text-2xl font-bold text-ink cursor-pointer hover:text-terracotta transition-colors mb-2">${product.name}</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-5 flex-1">${product.notes}</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-ink/10">
+                            <span class="font-display font-bold text-ink text-lg">${formatPrice(product.price)}</span>
+                            <button onclick="addToCart(${product.id})" class="px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-display font-medium hover:bg-terracotta transition-colors flex items-center gap-1.5 shadow-sm">
+                                <span>أضف للسلة</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            setupScrollReveal();
+            setupInteractiveFlames();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-ink', 'text-paper', 'shadow-sm');
+                    b.classList.add('bg-white', 'border', 'border-ink/15', 'text-ink');
+                });
+                btn.classList.remove('bg-white', 'border', 'border-ink/15', 'text-ink');
+                btn.classList.add('bg-ink', 'text-paper', 'shadow-sm');
+                currentFilter = btn.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" للسلة`);
+            const badge = document.getElementById('cartBadge');
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 220);
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const delivery = subtotal === 0 ? 0 : (subtotal >= 75000 ? 0 : 5000);
+            return { subtotal, delivery, total: subtotal + delivery };
+        }
+
+        function updateCartUI() {
+            localStorage.setItem('alwud_cart', JSON.stringify(cart));
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = count;
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+            const freeBar = document.getElementById('freeShippingBar');
+            const freeText = document.getElementById('freeShippingText');
+            const freeProgress = document.getElementById('freeShippingProgress');
+            const threshold = 75000;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-sand/70 flex items-center justify-center text-muted">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </div>
+                        <p class="font-display text-xl font-bold text-ink">سلتك فارغة حالياً</p>
+                        <p class="text-sm text-muted max-w-[220px]">اختر منتجك المفضل من مجموعة شموع الود.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                if (freeBar) freeBar.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 bg-white p-3.5 rounded-2xl border border-ink/10">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${item.bgFrom}">
+                        ${item.image ? `<img src="${item.image}" alt="${item.name}" class="w-11 h-11 object-cover rounded-lg">` : `<div class="w-6 h-8 rounded-md border border-ink/15" style="background-color: ${item.jarColor}"></div>`}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-display font-bold text-ink text-sm truncate">${item.name}</h4>
+                        <p class="text-xs text-terracotta font-semibold mt-0.5">${formatPrice(item.price)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-sand hover:bg-ink hover:text-paper text-ink flex items-center justify-center text-sm font-bold transition-colors">-</button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-sand hover:bg-ink hover:text-paper text-ink flex items-center justify-center text-sm font-bold transition-colors">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="p-1.5 text-muted hover:text-red-600 transition-colors" aria-label="حذف">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+            `).join('');
+
+            const { subtotal, delivery, total } = calculateTotals();
+            document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cartDelivery').textContent = delivery === 0 ? 'مجاني ✦' : formatPrice(delivery);
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+            document.getElementById('checkoutTotalAmount').textContent = formatPrice(total);
+
+            if (freeBar && freeText && freeProgress) {
+                freeBar.classList.remove('hidden');
+                const pct = Math.min(100, (subtotal / threshold) * 100);
+                freeProgress.style.width = pct + '%';
+                if (subtotal >= threshold) {
+                    freeText.innerHTML = '🎉 مبروك! حصلت على <strong>توصيل مجاني</strong> لطلبك.';
+                    freeProgress.classList.remove('bg-terracotta');
+                    freeProgress.classList.add('bg-emerald-600');
+                } else {
+                    const remaining = threshold - subtotal;
+                    freeText.innerHTML = `أضف بقيمة <strong>${formatPrice(remaining)}</strong> للحصول على توصيل مجاني ✦`;
+                    freeProgress.classList.remove('bg-emerald-600');
+                    freeProgress.classList.add('bg-terracotta');
+                }
+            }
+        }
+
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            setTimeout(() => { cartOverlay.classList.remove('opacity-0'); cartDrawer.classList.remove('-translate-x-full'); }, 10);
+        }
+        function closeCart() {
+            cartOverlay.classList.add('opacity-0');
+            cartDrawer.classList.add('-translate-x-full');
+            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+        }
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        const productModal = document.getElementById('productModal');
+        function openQuickView(id) {
+            const p = products.find(item => item.id === id);
+            document.getElementById('productModalContent').innerHTML = `
+                <div class="p-8 flex items-center justify-center" style="background: linear-gradient(135deg, ${p.bgFrom}, ${p.bgTo});">${createProductVisual(p, id)}</div>
+                <div class="p-6 sm:p-8 flex flex-col justify-center space-y-4">
+                    <span class="text-xs font-display font-semibold text-terracotta">${p.tagLabel} • ${p.mood}</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-ink">${p.name}</h3>
+                    <p class="text-muted text-sm leading-relaxed">${p.description}</p>
+                    <div class="space-y-1.5 text-sm bg-white p-4 rounded-2xl border border-ink/10">
+                        <p><strong class="text-ink">التفاصيل:</strong> <span class="text-muted">${p.notes}</span></p>
+                        <p><strong class="text-ink">المدة:</strong> <span class="text-muted">${p.burnTime}</span></p>
+                        <p><strong class="text-ink">الوزن:</strong> <span class="text-muted">${p.weight}</span></p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="font-display text-2xl font-bold text-ink">${formatPrice(p.price)}</span>
+                        <button onclick="addToCart(${p.id}); closeQuickView();" class="px-6 py-3 rounded-full bg-ink text-paper text-sm font-display font-medium hover:bg-terracotta transition-colors shadow-md">أضف للسلة</button>
+                    </div>
+                </div>
+            `;
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+        }
+        function closeQuickView() { productModal.classList.add('hidden'); productModal.classList.remove('flex'); }
+        document.getElementById('closeProductModal').addEventListener('click', closeQuickView);
+        productModal.addEventListener('click', (e) => { if (e.target === productModal) closeQuickView(); });
+
+        const checkoutModal = document.getElementById('checkoutModal');
+        const checkoutFormView = document.getElementById('checkoutFormView');
+        const checkoutSuccessView = document.getElementById('checkoutSuccessView');
+        const orderSummaryBox = document.getElementById('orderSummaryBox');
+
+        document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+            closeCart();
+            checkoutFormView.classList.remove('hidden');
+            checkoutSuccessView.classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        });
+        function closeCheckout() { checkoutModal.classList.add('hidden'); checkoutModal.classList.remove('flex'); }
+        document.getElementById('closeCheckoutModal').addEventListener('click', closeCheckout);
+        document.getElementById('doneOrderBtn').addEventListener('click', closeCheckout);
+        checkoutModal.addEventListener('click', (e) => { if (e.target === checkoutModal) closeCheckout(); });
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+            else { orderSummaryBox.select(); document.execCommand('copy'); }
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const randomOrder = '#WD-' + Math.floor(1000 + Math.random() * 9000);
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const city = document.getElementById('customerCity').value;
+            const address = document.getElementById('customerAddress').value.trim();
+            const { total } = calculateTotals();
+            const itemsLines = cart.map(item => `• ${item.name} (${item.qty}) — ${formatPrice(item.price * item.qty)}`).join('\n');
+            const summaryText = `طلب جديد من شموع الود (@${INSTAGRAM_HANDLE})\nرقم الطلب: ${randomOrder}\nالاسم: ${name}\nالهاتف: ${phone}\nالمحافظة: ${city}\nالعنوان: ${address}\n\nالمنتجات:\n${itemsLines}\n\nالإجمالي المطلوب: ${formatPrice(total)}`;
+
+            document.getElementById('orderNumberDisplay').textContent = randomOrder;
+            document.getElementById('sendInstagramOrderBtn').href = INSTAGRAM_URL;
+            orderSummaryBox.value = summaryText;
+            copyToClipboard(summaryText);
+
+            checkoutFormView.classList.add('hidden');
+            checkoutSuccessView.classList.remove('hidden');
+            cart = [];
+            updateCartUI();
+            e.target.reset();
+            showToast('تم نسخ تفاصيل الطلب إلى الحافظة');
+        });
+
+        document.getElementById('copySummaryAgainBtn').addEventListener('click', () => {
+            copyToClipboard(orderSummaryBox.value);
+            showToast('تم نسخ نص الطلب مرة أخرى');
+        });
+
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('شكراً لاشتراكك في نشرة شموع الود!');
+            e.target.reset();
+        });
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobileMenu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // Initial Boot
+        initHeroParticles();
+        renderProducts();
+        setupInteractiveFlames();
+        updateCartUI();
+    </script>
+</body>
+</html>
